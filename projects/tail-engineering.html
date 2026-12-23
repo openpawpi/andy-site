@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenPawPi 3D-Printed Tail Engineering — Andy's Lab</title>
-  <meta name="description" content="Andy's engineering log for the OpenPawPi 3D-printed robot dog tail: v1 Pikachu-style fixed tail, v2 motion testing, CAD previews, and v3 roadmap." />
+  <meta name="description" content="Andy's engineering log for the OpenPawPi 3D-printed robot dog tail: v1 motion &amp; balance tests (0312/0313), v2 Pikachu-style fixed tail (0316), CAD previews, and v3 roadmap." />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
@@ -31,16 +31,16 @@
       <div class="card-meta-row">
         <span class="date-pill">2026-12-22</span>
         <span class="tag tag-accent">OpenPawPi Hardware</span>
-        <span class="tag tag-amber">v1 Fixed Tail · Pikachu Style</span>
+        <span class="tag tag-amber">v2 Fixed Tail · Pikachu Style</span>
         <span class="tag">Onshape + Bambu Lab A1</span>
       </div>
       <h1>OpenPawPi 3D-Printed Tail Engineering</h1>
       <p class="hero-lead">
         Designing, 3D-printing, and iterating a custom tail for the <strong>OpenPawPi</strong>
-        (Hiwonder PuppyPi) robot dog. Starting with a <strong>v1 fixed tail shaped like a Pikachu
-        lightning-bolt tail</strong> (<code>rotatedtriangle taildog.3mf</code>), I refined the
-        geometry and rotated-triangle mounting cutout, tested robot balance and motion across
-        v1–v2 clips, and mapped out the next v3 iteration.
+        (Hiwonder PuppyPi) robot dog. Starting with <strong>v1 baseline motion and clearance tests</strong>
+        (clips 0312 &amp; 0313), I iterated into a mounted <strong>v2 fixed tail shaped like a Pikachu
+        lightning-bolt tail</strong> (<code>rotatedtriangle taildog.3mf</code>, clip 0316) with a
+        rotated-triangle mounting cutout, and mapped out the next v3 iteration.
       </p>
       <div class="action-row">
         <a class="btn btn-primary" href="#timeline">Jump to Iteration Videos ↓</a>
@@ -72,8 +72,8 @@
             />
           </div>
           <figcaption class="preview-caption">
-            <strong>Mounted Result on OpenPawPi (v1)</strong>
-            The black PLA lightning-bolt tail mounted directly to the rear of the PuppyPi chassis during live testing.
+            <strong>Mounted Result on OpenPawPi (v2)</strong>
+            The black PLA lightning-bolt tail mounted directly to the rear of the PuppyPi chassis during live testing (Clip 0316).
           </figcaption>
         </figure>
 
@@ -160,11 +160,69 @@
       </div>
 
       <div class="timeline">
-        <!-- v1: Pikachu-Style Fixed Tail -->
+        <!-- v1: Early Robot Motion, Balance & Clearance Tests (0312 & 0313) -->
         <article class="iteration-card">
           <div class="iteration-header">
             <div class="iteration-title-group">
-              <span class="version-badge version-v1">v1 · Fixed Tail</span>
+              <span class="version-badge version-v1">v1 · Motion &amp; Baseline Tests</span>
+              <h3>Dynamic Wiggle, Balance &amp; Posture Testing</h3>
+            </div>
+            <span class="date-pill">2026-12-22 · Clips 0312 &amp; 0313</span>
+          </div>
+
+          <div class="iteration-notes">
+            <p>
+              Before finalizing and mounting the fixed Pikachu-style tail, Andy ran baseline movement
+              checks on OpenPawPi alongside early printed tail prototypes to observe chassis tilt,
+              leg travel, and squatting clearance—informing mount tolerances, rear geometry, and
+              future wagging motion ideas.
+            </p>
+          </div>
+
+          <div class="video-grid-two">
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v2-0312-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v2-0312.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v1 Test A</strong> · Side-to-Side Wiggle &amp; Balance (0312)</span>
+                <span class="video-caption-meta">720p MP4 · 2.1 MB</span>
+              </div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v2-0313-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v2-0313.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v1 Test B</strong> · Crouch &amp; Posture Actuation (0313)</span>
+                <span class="video-caption-meta">720p MP4 · 2.7 MB</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- v2: Pikachu-Style Fixed Tail Mounted on OpenPawPi (0316) -->
+        <article class="iteration-card">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v2">v2 · Fixed Tail</span>
               <h3>Pikachu-Style Fixed Tail Mounted on OpenPawPi</h3>
             </div>
             <span class="date-pill">2026-12-22 · Clip 0316</span>
@@ -173,7 +231,8 @@
           <div class="iteration-layout-single">
             <div class="iteration-notes">
               <p>
-                Version 1 is Andy's first fixed-tail build for OpenPawPi, modeled with a playful
+                Building on the earlier motion and clearance tests, Andy designed and mounted the
+                first fixed-tail version for OpenPawPi, modeled with a playful
                 <strong>Pikachu lightning-bolt silhouette</strong> in Onshape and sliced in Bambu Studio
                 (<code>rotatedtriangle taildog.3mf</code>). A rotated triangular cutout at the mounting
                 end locks onto the rear attachment point while keeping the part lightweight and printable
@@ -199,65 +258,8 @@
                 </video>
               </div>
               <div class="video-caption">
-                <span><strong>v1</strong> · Pikachu-Style Fixed Tail</span>
+                <span><strong>v2</strong> · Pikachu-Style Fixed Tail (0316)</span>
                 <span class="video-caption-meta">720p MP4 · 3.7 MB</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- v2: Robot Motion, Balance & Clearance Iteration Tests -->
-        <article class="iteration-card">
-          <div class="iteration-header">
-            <div class="iteration-title-group">
-              <span class="version-badge version-v2">v2 · Motion &amp; Integration Tests</span>
-              <h3>Dynamic Wiggle, Balance &amp; Posture Testing</h3>
-            </div>
-            <span class="date-pill">2026-12-22 · Clips 0312 &amp; 0313</span>
-          </div>
-
-          <div class="iteration-notes">
-            <p>
-              Alongside printing and test-fitting the tail geometry, Andy ran live robot movement
-              checks on OpenPawPi to observe how chassis tilt, leg travel, and squatting motions
-              behave—informing mount tolerances, rear clearance, and future wagging motion ideas.
-            </p>
-          </div>
-
-          <div class="video-grid-two">
-            <div class="video-card">
-              <div class="video-frame">
-                <video
-                  controls
-                  playsinline
-                  preload="metadata"
-                  poster="../assets/images/tail-v2-0312-poster.jpg"
-                >
-                  <source src="../assets/videos/tail-v2-0312.mp4" type="video/mp4" />
-                  Your browser does not support HTML5 video.
-                </video>
-              </div>
-              <div class="video-caption">
-                <span><strong>v2 Test A</strong> · Side-to-Side Wiggle &amp; Balance (0312)</span>
-                <span class="video-caption-meta">720p MP4 · 2.1 MB</span>
-              </div>
-            </div>
-
-            <div class="video-card">
-              <div class="video-frame">
-                <video
-                  controls
-                  playsinline
-                  preload="metadata"
-                  poster="../assets/images/tail-v2-0313-poster.jpg"
-                >
-                  <source src="../assets/videos/tail-v2-0313.mp4" type="video/mp4" />
-                  Your browser does not support HTML5 video.
-                </video>
-              </div>
-              <div class="video-caption">
-                <span><strong>v2 Test B</strong> · Crouch &amp; Posture Actuation (0313)</span>
-                <span class="video-caption-meta">720p MP4 · 2.7 MB</span>
               </div>
             </div>
           </div>
