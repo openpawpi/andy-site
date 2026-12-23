@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redesigned Movable PuppyPi Tail — Triangular Connector Socket — Andy's Lab</title>
+  <meta name="description" content="Engineering log for Andy's redesigned articulated PuppyPi tail: replacing the fragile 0.96 mm clip with a 35-degree triangular socket that reuses the existing printed plug, with 0.200 mm uniform clearance and zero-support print verification." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">← All Projects</a>
+        <a href="#verification">Verification</a>
+        <a href="#gallery">Renders</a>
+        <a href="tail-engineering.html">Previous Tail Log</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← Back to Engineering Portfolio</a>
+
+    <!-- Project Hero -->
+    <section class="hero">
+      <div class="card-meta-row">
+        <span class="date-pill">2026-12-23</span>
+        <span class="tag tag-accent">CAD &amp; Parametric Redesign</span>
+        <span class="tag tag-emerald">Modular Mount · Reuses Existing Plug</span>
+        <span class="tag">Bambu Lab A1 · Zero Supports</span>
+      </div>
+      <h1>Redesigned Movable PuppyPi Tail — Triangular Connector Socket</h1>
+      <p class="hero-lead">
+        Redesigning the articulated, print-in-place <strong>OpenPawPi (PuppyPi)</strong> movable tail
+        (<code>puppypi_tail_black.3mf</code>) by replacing its fragile <code>0.96 mm</code> overhanging
+        snap-clip with a solid <strong>35° triangular-socket mounting base</strong>. The new socket
+        matches the corrected triangle orientation from <code>openpawpi</code> PR #3
+        (<code>rotatedtriangle-taildog.3mf</code>) and directly reuses Andy's already-printed
+        triangular plug—making the fixed and movable tails modular and swappable without reprinting
+        the mount hardware.
+      </p>
+      <div class="action-row">
+        <a
+          class="btn btn-primary"
+          href="../assets/models/puppypi_tail_black_triangle_connector.3mf"
+          download="puppypi_tail_black_triangle_connector.3mf"
+        >
+          Download Print-Ready .3mf (48 KB) ↓
+        </a>
+        <a class="btn btn-secondary" href="#gallery">Jump to Verification Renders ↓</a>
+        <a class="btn btn-secondary" href="tail-engineering.html">← Previous Tail Iteration (v1–v2)</a>
+      </div>
+    </section>
+
+    <!-- Engineering Story: Problem & Modular Decision -->
+    <section class="section" aria-labelledby="story-heading">
+      <div class="section-header">
+        <h2 id="story-heading">Problem Statement &amp; Modular Engineering Decision</h2>
+        <span class="section-meta">FTC Engineering Notebook Breakdown</span>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <span class="version-badge version-v1">1 · The Mechanical Problem</span>
+          <h3>Fragile 0.96 mm Clip &amp; Reversed Legacy Cutout</h3>
+          <p>
+            Two separate failure modes blocked a clean, repeatable mount for the articulated tail:
+          </p>
+          <ul>
+            <li>
+              <strong>Unreliable Overhanging Clip:</strong> The original articulated tail
+              (<code>puppypi_tail_black.3mf</code>) depended on a thin <code>0.96 mm</code>
+              overhanging spring-barb clip ("扣子") that printed poorly on FDM printers without
+              supports and risked snapping during installation.
+            </li>
+            <li>
+              <strong>Backwards Triangular Reference:</strong> An earlier triangular connector model
+              (<code>dog tail.stl</code>) oriented its triangular cutout backwards—pointing the apex
+              rearward toward the tail instead of forward toward PuppyPi's head. This orientation bug
+              was resolved in <code>openpawpi</code> PR #3 (<code>rotatedtriangle-taildog.3mf</code>).
+            </li>
+          </ul>
+        </article>
+
+        <article class="decision-card">
+          <span class="version-badge version-v2">2 · Modular Design Decision</span>
+          <h3>Reuse Andy's Existing Printed Triangular Plug</h3>
+          <p>
+            Rather than redesigning and reprinting the entire chassis-to-tail interface, this revision
+            treats the triangular plug as a <strong>standardized modular mount</strong>:
+          </p>
+          <ul>
+            <li>
+              <strong>Direct Plug Reuse:</strong> Engineered the new tail socket directly around
+              Andy's existing printed plug (<code>dog tail connector.3mf</code>: <code>7.950 × 4.952 mm</code>
+              triangle, <code>6.350 mm</code> legs, <code>8.000 mm</code> peg on a
+              <code>12.85 × 19.85 × 1.60 mm</code> backing plate).
+            </li>
+            <li>
+              <strong>Swappable Tails &amp; Zero Waste:</strong> Keeping the plug fixed on the
+              PuppyPi chassis lets Andy swap between the <a href="tail-engineering.html">v2 Pikachu-style fixed tail</a>
+              and this articulated movable tail in seconds while saving filament and print time.
+            </li>
+            <li>
+              <strong>Clean Build Plate:</strong> The primary <code>.3mf</code> contains only the
+              5-part print-in-place movable tail (<code>Mount</code>, <code>Link 1</code>,
+              <code>Link 2</code>, <code>Link 3</code>, <code>Tip</code>) centered on the
+              <code>256 × 256 mm</code> Bambu Lab A1 plate.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Parametric Redesign & Quantitative Verification -->
+    <section class="section" id="verification" aria-labelledby="verification-heading">
+      <div class="section-header">
+        <h2 id="verification-heading">Parametric Redesign &amp; Verified Specifications</h2>
+        <span class="section-meta">Automated Geometry &amp; Collision Checks · All Pass</span>
+      </div>
+
+      <div class="specs-grid" aria-label="Verified engineering specifications">
+        <div class="spec-item">
+          <span class="spec-label">Uniform Socket Clearance</span>
+          <span class="spec-value">0.200 mm / face (+0.45 mm chamfer)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Minimum Wall Thickness</span>
+          <span class="spec-value">&ge; 2.71 mm (front) · 5.61 mm (sides)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Max Overhang Angle</span>
+          <span class="spec-value">&le; 35.0° (Zero Supports)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Hinge &amp; Plug Collision</span>
+          <span class="spec-value">0.000 mm³ across 4 hinges &amp; plug</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Print Profile</span>
+          <span class="spec-value">Bambu A1 · 0.20 mm · 3 Walls · 15%</span>
+        </div>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Reference / Existing Hardware</th>
+              <th>Redesigned Movable Tail</th>
+              <th>Verification Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Triangle Orientation</td>
+              <td>PR #3 <code>rotatedtriangle-taildog.3mf</code>: Apex <strong>forward</strong>, 8 mm base <strong>rearward</strong></td>
+              <td><strong>Apex forward (toward head)</strong>, base rearward</td>
+              <td>100% matched to PR #3 &amp; PuppyPi rear deck hole</td>
+            </tr>
+            <tr>
+              <td>Existing Plug</td>
+              <td><code>7.950 mm</code> base × <code>4.952 mm</code> alt (<code>6.350 mm</code> legs), <code>8.000 mm</code> peg</td>
+              <td><strong>Reused directly</strong> (omitted from primary plate)</td>
+              <td>Backing plate <code>12.85 × 19.85 × 1.60 mm</code></td>
+            </tr>
+            <tr>
+              <td>Socket Cross-Section</td>
+              <td>Nominal deck / PR #3 hole: <code>8.000 × 4.996 mm</code> (<code>6.400 mm</code> legs)</td>
+              <td><strong><code>8.784 mm</code> base × <code>5.471 mm</code> alt</strong> (<code>7.016 mm</code> legs)</td>
+              <td>Exact <strong><code>0.200 mm</code> uniform per-face clearance</strong> + <code>0.45 mm</code> entry chamfer</td>
+            </tr>
+            <tr>
+              <td>Socket Engagement</td>
+              <td><code>5.855 mm</code> (<code>rotatedtriangle-taildog.3mf</code>)</td>
+              <td><strong><code>6.79 mm</code> (apex) to <code>10.62 mm</code> (base)</strong></td>
+              <td>Fully engages <code>7.0 mm</code> peg protruding above <code>1.0 mm</code> PuppyPi deck</td>
+            </tr>
+            <tr>
+              <td>Base Footprint &amp; Walls</td>
+              <td><code>15.06 × 25.0 mm</code> (PR #3) / <code>12.85 × 19.85 mm</code> (plug)</td>
+              <td><strong><code>12.2 × 20.0 mm</code></strong> at <strong>35°</strong> pitch</td>
+              <td><code>2.71 mm</code> front wall, <code>5.61 mm</code> side walls, <code>4.02 mm</code> rear deck wall</td>
+            </tr>
+            <tr>
+              <td>Printability / Overhang</td>
+              <td>Old clip had unprintable <code>0.96 mm</code> overhanging barb</td>
+              <td><strong><code>35.0°</code> max overhang</strong> (0 faces &gt; 35°)</td>
+              <td>Flat <code>Z = 0</code> bed contact, supports OFF, brim OFF, zero unsupported islands</td>
+            </tr>
+            <tr>
+              <td>Articulated Hinges</td>
+              <td>4 print-in-place joints (<code>±20° / ±25° / ±30° / ±30°</code>)</td>
+              <td><strong>Preserved untouched</strong> (<code>0.000 mm³</code> overlap)</td>
+              <td><code>Link 1–4</code> clear the PuppyPi deck by <code>4.64–33.03 mm</code> when installed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="content-card" style="margin-top: 1.15rem;">
+        <div class="card-meta-row">
+          <span class="tag tag-mono">Parametric CAD Generator</span>
+          <span class="tag tag-emerald">Repeatable Fit Tuning</span>
+        </div>
+        <h3>Tunable Clearance via <code>--clearance</code> Flag</h3>
+        <p style="margin: 0; color: var(--ink-secondary);">
+          Instead of hard-coding a single mesh tolerance, the redesigned mount is generated
+          programmatically by <code>redesign_triangle_tail.py</code> with an automated collision and
+          overhang verifier. If a different filament, printer, or nozzle prints tighter or looser than
+          Andy's Bambu Lab A1 (<code>0.4 mm</code> nozzle, Bambu Black PLA <code>#000000</code>), a
+          new fit variant can be regenerated and re-verified in seconds:
+        </p>
+        <div class="code-snippet" aria-label="Parametric generator command">
+          <span class="prompt">$ </span>uv run redesign_triangle_tail.py --clearance 0.20
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Verification Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="section-header">
+        <h2 id="gallery-heading">Visual Verification Gallery</h2>
+        <span class="section-meta">3 Automated Multi-Angle &amp; Cross-Section Checks</span>
+      </div>
+
+      <div class="gallery-stack">
+        <figure class="render-figure">
+          <div class="render-stage">
+            <img
+              src="../assets/images/movable-tail-overview.png"
+              alt="Six-panel CAD overview of the redesigned PuppyPi movable tail showing isometric print pose on Z=0, 35-degree deck slope side view, top view of the 4 hinged links, chamfered triangular socket close-up, flat underside bed contact, and +35-degree installed PuppyPi pose"
+            />
+          </div>
+          <figcaption class="render-caption">
+            <div class="render-caption-text">
+              <strong>1. Multi-Angle Print Pose &amp; Installed 35° Geometry Overview</strong>
+              Six-panel CAD render showing the flat <code>Z = 0</code> print-in-place build-plate
+              orientation (no supports needed), the <code>35°</code> sloping deck face, all 4
+              preserved articulated links, the chamfered triangular socket close-up, flat underside
+              bed contact, and the installed <code>+35°</code> upward tail posture clearing the
+              PuppyPi chassis deck.
+            </div>
+            <a class="render-open-link" href="../assets/images/movable-tail-overview.png" target="_blank" rel="noopener noreferrer">
+              Full-res PNG ↗
+            </a>
+          </figcaption>
+        </figure>
+
+        <figure class="render-figure">
+          <div class="render-stage">
+            <img
+              src="../assets/images/movable-tail-orientation-comparison.png"
+              alt="Four-panel mounting interface and triangle orientation comparison: old broken 0.96 mm clip, backwards legacy dog tail STL, corrected PR #3 rotatedtriangle-taildog.3mf, and the new redesigned movable tail mount with apex pointing forward"
+            />
+          </div>
+          <figcaption class="render-caption">
+            <div class="render-caption-text">
+              <strong>2. Mounting Interface &amp; Triangle Orientation Comparison</strong>
+              Side-by-side underside check verifying why earlier parts failed and confirming the new
+              mount's alignment: (1) old movable tail's fragile <code>0.96 mm</code> clip, (2) legacy
+              <code>dog tail.stl</code> with its triangle apex pointing backwards, (3) corrected
+              PR #3 <code>rotatedtriangle-taildog.3mf</code> with the apex pointing forward toward
+              the PuppyPi head, and (4) the redesigned movable tail mount matching PR #3's orientation
+              with <code>0.200 mm</code> clearance.
+            </div>
+            <a class="render-open-link" href="../assets/images/movable-tail-orientation-comparison.png" target="_blank" rel="noopener noreferrer">
+              Full-res PNG ↗
+            </a>
+          </figcaption>
+        </figure>
+
+        <figure class="render-figure">
+          <div class="render-stage">
+            <img
+              src="../assets/images/movable-tail-virtual-assembly.png"
+              alt="Three-panel virtual assembly verification with Andy's existing triangular plug and 1.0 mm PuppyPi deck: 3D installed assembly, Y=0 center cross-section showing 6.8 to 7.0 mm peg engagement and 0.000 mm^3 collision, and Z=+2.0 mm horizontal slice verifying 0.20 mm uniform per-face clearance"
+            />
+          </div>
+          <figcaption class="render-caption">
+            <div class="render-caption-text">
+              <strong>3. Virtual Assembly, Cross-Section (Y = 0) &amp; Clearance Slice (Z = +2.0 mm)</strong>
+              Digital fit check mating the redesigned mount directly onto Andy's existing printed
+              plug (<code>dog tail connector.3mf</code>) through the <code>1.0 mm</code> PuppyPi
+              deck. The <code>Y = 0</code> center cross-section confirms <code>6.8–7.0 mm</code> peg
+              engagement with <code>0.000 mm³</code> collision against the plug and untouched
+              <code>Link 1</code> hinge, while the <code>Z = +2.0 mm</code> horizontal slice verifies
+              exact <code>0.200 mm</code> uniform per-face clearance all around the triangle.
+            </div>
+            <a class="render-open-link" href="../assets/images/movable-tail-virtual-assembly.png" target="_blank" rel="noopener noreferrer">
+              Full-res PNG ↗
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Download & Related Iterations Callout -->
+    <section class="section" aria-labelledby="download-heading">
+      <div class="repo-callout">
+        <div>
+          <h3 id="download-heading">Print-Ready 3MF Model &amp; Iteration History</h3>
+          <p>
+            Download <code>puppypi_tail_black_triangle_connector.3mf</code> (48 KB) pre-configured
+            for the <strong>Bambu Lab A1</strong> (0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Black,
+            3 wall loops, 15% infill, supports OFF, brim OFF) — or compare with Andy's previous
+            fixed Pikachu-style tail build and test videos.
+          </p>
+        </div>
+        <div class="action-row" style="margin-top: 0;">
+          <a
+            class="btn btn-light"
+            href="../assets/models/puppypi_tail_black_triangle_connector.3mf"
+            download="puppypi_tail_black_triangle_connector.3mf"
+          >
+            Download .3mf ↓
+          </a>
+          <a class="btn btn-outline-light" href="tail-engineering.html">
+            Previous Tail Log →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="../index.html">← All Projects</a>
+        <a href="tail-engineering.html">Previous Tail Iteration</a>
+        <a href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail" target="_blank" rel="noopener noreferrer">3D Models ↗</a>
+        <a href="https://github.com/openpawpi/andy-site" target="_blank" rel="noopener noreferrer">Site Source ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
