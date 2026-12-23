@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenPawPi 3D-Printed Tail Engineering — Andy's Lab</title>
+  <meta name="description" content="Andy's engineering log for the OpenPawPi 3D-printed robot dog tail: v1 Pikachu-style fixed tail, v2 motion testing, CAD previews, and v3 roadmap." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">← All Projects</a>
+        <a href="#timeline">Iterations</a>
+        <a href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail" target="_blank" rel="noopener noreferrer">3D Models ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← Back to Engineering Portfolio</a>
+
+    <!-- Project Hero -->
+    <section class="hero">
+      <div class="card-meta-row">
+        <span class="date-pill">2026-12-22</span>
+        <span class="tag tag-accent">OpenPawPi Hardware</span>
+        <span class="tag tag-amber">v1 Fixed Tail · Pikachu Style</span>
+        <span class="tag">Onshape + Bambu Lab A1</span>
+      </div>
+      <h1>OpenPawPi 3D-Printed Tail Engineering</h1>
+      <p class="hero-lead">
+        Designing, 3D-printing, and iterating a custom tail for the <strong>OpenPawPi</strong>
+        (Hiwonder PuppyPi) robot dog. Starting with a <strong>v1 fixed tail shaped like a Pikachu
+        lightning-bolt tail</strong> (<code>rotatedtriangle taildog.3mf</code>), I refined the
+        geometry and rotated-triangle mounting cutout, tested robot balance and motion across
+        v1–v2 clips, and mapped out the next v3 iteration.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#timeline">Jump to Iteration Videos ↓</a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View 3D Model Files on GitHub ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- What Was Built & Result Previews -->
+    <section class="section" aria-labelledby="result-heading">
+      <div class="section-header">
+        <h2 id="result-heading">What Andy Built &amp; CAD Preview</h2>
+        <span class="section-meta">Source: rotatedtriangle taildog.3mf</span>
+      </div>
+
+      <div class="preview-grid">
+        <figure class="preview-card" style="margin: 0;">
+          <div class="preview-frame">
+            <img
+              class="cover"
+              src="../assets/images/tail-v1-poster.jpg"
+              alt="OpenPawPi robot dog on a desk with Andy's black 3D-printed Pikachu-style fixed tail mounted at the rear"
+            />
+          </div>
+          <figcaption class="preview-caption">
+            <strong>Mounted Result on OpenPawPi (v1)</strong>
+            The black PLA lightning-bolt tail mounted directly to the rear of the PuppyPi chassis during live testing.
+          </figcaption>
+        </figure>
+
+        <figure class="preview-card" style="margin: 0;">
+          <div class="preview-frame cad-grid">
+            <img
+              class="contain"
+              src="../assets/images/tail-plate-preview.png"
+              alt="Isometric 3D build-plate preview extracted from rotatedtriangle taildog.3mf showing the zigzag tail and rotated triangular mount cutout"
+            />
+          </div>
+          <figcaption class="preview-caption">
+            <strong>3D Plate Preview (.3mf)</strong>
+            Isometric render extracted directly from <code>rotatedtriangle taildog.3mf</code> showing the rotated triangular cutout at the mounting base.
+          </figcaption>
+        </figure>
+
+        <figure class="preview-card" style="margin: 0;">
+          <div class="preview-frame cad-grid">
+            <img
+              class="zoom-silhouette"
+              src="../assets/images/tail-top-view.png"
+              alt="Top-down silhouette extracted from rotatedtriangle taildog.3mf showing the Pikachu-style lightning-bolt zigzag profile"
+            />
+          </div>
+          <figcaption class="preview-caption">
+            <strong>Top-Down Silhouette</strong>
+            Distinctive Pikachu-inspired lightning-bolt zigzag profile printed flat without supports.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="specs-grid" aria-label="3D print specifications">
+        <div class="spec-item">
+          <span class="spec-label">CAD &amp; Project File</span>
+          <span class="spec-value"><code>rotatedtriangle taildog.3mf</code></span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Dimensions (X × Y × Z)</span>
+          <span class="spec-value">46.2 × 32.2 × 25.0 mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Printer &amp; Nozzle</span>
+          <span class="spec-value">Bambu Lab A1 · 0.4 mm</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Print Profile</span>
+          <span class="spec-value">0.20 mm · 15% Grid · No Supports</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Material</span>
+          <span class="spec-value">Bambu Black PLA (220 °C / 65 °C)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub 3D Model Files Callout -->
+    <section class="section" aria-labelledby="files-heading">
+      <div class="repo-callout">
+        <div>
+          <h3 id="files-heading">3D Model Files &amp; Print Documentation</h3>
+          <p>
+            The Bambu Studio <code>.3mf</code> project, extracted plate previews, and full print settings
+            are tracked in OpenPawPi's hardware directory (introduced via the
+            <code>feat/tail-3d-models</code> pull request).
+          </p>
+        </div>
+        <a
+          class="btn btn-light"
+          href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          openpawpi/hardware/tail ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Engineering Iteration Timeline -->
+    <section class="section" id="timeline" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <h2 id="timeline-heading">Engineering Iteration Timeline</h2>
+        <span class="section-meta">v1 → v2 → v3 Coming Soon</span>
+      </div>
+
+      <div class="timeline">
+        <!-- v1: Pikachu-Style Fixed Tail -->
+        <article class="iteration-card">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v1">v1 · Fixed Tail</span>
+              <h3>Pikachu-Style Fixed Tail Mounted on OpenPawPi</h3>
+            </div>
+            <span class="date-pill">2026-12-22 · Clip 0316</span>
+          </div>
+
+          <div class="iteration-layout-single">
+            <div class="iteration-notes">
+              <p>
+                Version 1 is Andy's first fixed-tail build for OpenPawPi, modeled with a playful
+                <strong>Pikachu lightning-bolt silhouette</strong> in Onshape and sliced in Bambu Studio
+                (<code>rotatedtriangle taildog.3mf</code>). A rotated triangular cutout at the mounting
+                end locks onto the rear attachment point while keeping the part lightweight and printable
+                without supports.
+              </p>
+              <ul>
+                <li><strong>Geometry:</strong> Zigzag lightning-bolt body inspired by a Pikachu tail, compact enough (<code>46.2 × 32.2 × 25.0 mm</code>) not to disturb PuppyPi's center of gravity.</li>
+                <li><strong>Mount Refinement:</strong> Rotated triangle mounting slot designed for a clean mechanical fit at the rear of the chassis.</li>
+                <li><strong>Live Test (Clip 0316):</strong> Mounted on OpenPawPi during interactive touch testing (eyes switching cyan → green) to confirm clearance and secure attachment.</li>
+              </ul>
+            </div>
+
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v1-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v1-0316.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v1</strong> · Pikachu-Style Fixed Tail</span>
+                <span class="video-caption-meta">720p MP4 · 3.7 MB</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- v2: Robot Motion, Balance & Clearance Iteration Tests -->
+        <article class="iteration-card">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v2">v2 · Motion &amp; Integration Tests</span>
+              <h3>Dynamic Wiggle, Balance &amp; Posture Testing</h3>
+            </div>
+            <span class="date-pill">2026-12-22 · Clips 0312 &amp; 0313</span>
+          </div>
+
+          <div class="iteration-notes">
+            <p>
+              Alongside printing and test-fitting the tail geometry, Andy ran live robot movement
+              checks on OpenPawPi to observe how chassis tilt, leg travel, and squatting motions
+              behave—informing mount tolerances, rear clearance, and future wagging motion ideas.
+            </p>
+          </div>
+
+          <div class="video-grid-two">
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v2-0312-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v2-0312.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v2 Test A</strong> · Side-to-Side Wiggle &amp; Balance (0312)</span>
+                <span class="video-caption-meta">720p MP4 · 2.1 MB</span>
+              </div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v2-0313-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v2-0313.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v2 Test B</strong> · Crouch &amp; Posture Actuation (0313)</span>
+                <span class="video-caption-meta">720p MP4 · 2.7 MB</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- v3: Coming Soon Placeholder -->
+        <article class="iteration-card iteration-placeholder">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v3">v3 · Coming Soon</span>
+              <h3>Next Tail Iteration — More to Be Added</h3>
+            </div>
+            <span class="tag tag-mono">Planned</span>
+          </div>
+
+          <p style="margin: 0; color: var(--ink-secondary);">
+            Work is already underway on the next revision of Andy's OpenPawPi tail. Upcoming updates
+            will be logged right here with new test videos and CAD files:
+          </p>
+
+          <div class="roadmap-list">
+            <div class="roadmap-item">
+              <strong>Articulated / Wagging Mechanism</strong>
+              Exploring hinged tail joints and potential servo-driven wagging synchronized with OpenPawPi emotions.
+            </div>
+            <div class="roadmap-item">
+              <strong>Refined Mount Tolerances</strong>
+              Recording exact print time, filament weight, and dialed-in clearance notes from PuppyPi test fits.
+            </div>
+            <div class="roadmap-item">
+              <strong>Standalone STL Exports</strong>
+              Publishing raw <code>.stl</code> files alongside Bambu <code>.3mf</code> profiles under <code>hardware/tail/stl/</code>.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="../index.html">← All Projects</a>
+        <a href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail" target="_blank" rel="noopener noreferrer">3D Models ↗</a>
+        <a href="https://github.com/openpawpi/andy-site" target="_blank" rel="noopener noreferrer">Site Source ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,16 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andy's Lab — OpenPawPi</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1f2937; }
-    h1 { color: #0f172a; }
-    code { background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 4px; }
-  </style>
+  <title>Andy's Engineering Portfolio — OpenPawPi &amp; Robotics</title>
+  <meta name="description" content="Andy's engineering portfolio documenting OpenPawPi robot dog builds, FTC robotics, 3D printing, and Onshape CAD iterations." />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <h1>Welcome to Andy's Lab</h1>
-  <p>Hosted at <code>andy.openpawpi.com</code> via GitHub Pages (<code>openpawpi/andy-site</code>).</p>
-  <p>Push any HTML/CSS/JS files to <code>main</code> to publish automatically.</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#portfolio">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/openpawpi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Intro -->
+    <section class="hero" id="about">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Robotics &amp; CAD Engineering Notebook
+      </div>
+      <h1>Hi, I'm Andy — I design, 3D-print, and test robot hardware.</h1>
+      <p class="hero-lead">
+        Welcome to my engineering portfolio at <code>andy.openpawpi.com</code>. Here I document
+        my mechanical designs, CAD prototypes, and real-world test videos across the
+        <strong>OpenPawPi</strong> robot dog project, <strong>FTC Robotics</strong>, and
+        custom <strong>Onshape + 3D-printed</strong> mechanisms.
+      </p>
+      <div class="tag-row">
+        <span class="tag tag-accent">OpenPawPi Robot Dog</span>
+        <span class="tag">FTC Robotics</span>
+        <span class="tag">Onshape CAD</span>
+        <span class="tag">Bambu Lab 3D Printing</span>
+        <span class="tag">Iterative Prototyping</span>
+      </div>
+    </section>
+
+    <!-- Featured Latest Project -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 id="featured-heading">Featured Project</h2>
+        <span class="section-meta">Latest Entry · 2026-12-22</span>
+      </div>
+
+      <article class="featured-card">
+        <div class="featured-media">
+          <img
+            class="hero-photo"
+            src="assets/images/tail-v1-poster.jpg"
+            alt="OpenPawPi robot dog with Andy's v1 3D-printed Pikachu-style tail mounted on the back"
+          />
+          <div class="featured-inset" title="3MF plate preview of rotatedtriangle taildog.3mf">
+            <img
+              src="assets/images/tail-plate-preview.png"
+              alt="Isometric 3D plate preview of rotatedtriangle taildog.3mf"
+            />
+          </div>
+        </div>
+
+        <div class="featured-body">
+          <div>
+            <div class="card-meta-row">
+              <span class="date-pill">2026-12-22</span>
+              <span class="tag tag-amber">v1 Pikachu-Style Fixed Tail</span>
+              <span class="tag tag-emerald">v1–v2 Videos</span>
+            </div>
+            <h3>
+              <a href="projects/tail-engineering.html">OpenPawPi 3D-Printed Tail Engineering</a>
+            </h3>
+            <p>
+              Designing and iterating a custom 3D-printed tail for the OpenPawPi (PuppyPi) robot dog:
+              starting from a Pikachu lightning-bolt fixed tail (<code>rotatedtriangle taildog.3mf</code>)
+              with a rotated triangular mount cutout, testing robot motion and balance across v1–v2 clips,
+              and preparing the v3 roadmap.
+            </p>
+          </div>
+
+          <div class="action-row">
+            <a class="btn btn-primary" href="projects/tail-engineering.html">Open Project Page →</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/openpawpi/openpawpi/tree/main/hardware/tail"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              3D Models on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Structured Portfolio Index by Date & Project -->
+    <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="section-header">
+        <h2 id="portfolio-heading">Engineering Portfolio by Date</h2>
+        <span class="section-meta">1 published build · chronological log</span>
+      </div>
+
+      <div class="project-list">
+        <a class="project-row" href="projects/tail-engineering.html">
+          <time class="project-row-date" datetime="2026-12-22">2026-12-22</time>
+          <div>
+            <p class="project-row-title">OpenPawPi 3D-Printed Tail Engineering</p>
+            <p class="project-row-desc">
+              v1 Pikachu-style fixed tail in Onshape &amp; Bambu Studio (<code>rotatedtriangle taildog.3mf</code>),
+              mounted hardware preview, v1–v2 test videos, and v3 next steps.
+            </p>
+          </div>
+          <span class="project-row-arrow">Read log →</span>
+        </a>
+
+        <!-- Template slot for upcoming engineering pages -->
+        <div class="project-row project-row-upcoming" aria-label="Upcoming projects">
+          <span class="project-row-date">Coming Soon</span>
+          <div>
+            <p class="project-row-title">More OpenPawPi &amp; FTC Robotics Logs</p>
+            <p class="project-row-desc">
+              Future entries for tail v3 actuation, custom robot accessories, FTC mechanisms, and Onshape CAD breakdowns will be added here.
+            </p>
+          </div>
+          <span class="tag tag-mono">In Progress</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Areas -->
+    <section class="section" aria-labelledby="focus-heading">
+      <div class="section-header">
+        <h2 id="focus-heading">What I Work On</h2>
+        <span class="section-meta">Hardware · Software · Fabrication</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="info-card">
+          <h3>OpenPawPi Robot Dog</h3>
+          <p>
+            Designing custom 3D-printed attachments, testing quadruped balance and posture behaviors,
+            and sharing open hardware files in the <code>openpawpi</code> repository.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>FTC Robotics</h3>
+          <p>
+            Building competition-ready mechanisms, iterating on geometry and tolerances, and documenting
+            each revision like an engineering notebook.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Onshape CAD &amp; 3D Printing</h3>
+          <p>
+            Modeling parts in Onshape, slicing in Bambu Studio for the Bambu Lab A1, and refining
+            print orientation, wall strength, and mounting fit through rapid test prints.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="projects/tail-engineering.html">Tail Engineering</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+        <a href="https://github.com/openpawpi/andy-site" target="_blank" rel="noopener noreferrer">Site Source ↗</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
