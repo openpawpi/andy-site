@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTC-Style AprilTag Room Behaviors — Andy's Lab</title>
+  <meta name="description" content="Andy's FTC-style tag36h11 AprilTag room behavior system on OpenPawPi (PuppyPi): OpenCV 5.1.0 ArucoDetector at 3 Hz, ID 0 Bed lie-down &amp; vibratory snoring, ID 1 Desk around-the-corner route, ID 2 Corner pee pose, ID 3 Door tail-wag show, prewarmed Edge-TTS voice lines, and 21/21 on-Pi unit tests." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">← All Projects</a>
+        <a href="#demos">Live Demos</a>
+        <a href="#tag-map">Tag Map</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← Back to Engineering Portfolio</a>
+
+    <!-- Project Hero -->
+    <section class="hero">
+      <div class="card-meta-row">
+        <span class="date-pill">2026-12-23</span>
+        <span class="tag tag-accent">FTC Computer Vision</span>
+        <span class="tag tag-emerald">AprilTag tag36h11</span>
+        <span class="tag tag-amber">21/21 On-Pi Unit Tests</span>
+      </div>
+      <h1>FTC-Style AprilTag Room Behaviors on OpenPawPi</h1>
+      <p class="hero-lead">
+        Inspired by <strong>FIRST Tech Challenge (FTC)</strong> autonomous fiducial navigation,
+        I built a <code>tag36h11</code> AprilTag room behavior system for the
+        <strong>OpenPawPi (PuppyPi)</strong> robot dog. Using OpenCV 5.1.0's
+        <code>ArucoDetector</code> in a live <strong>3 Hz camera watcher</strong>, PuppyPi
+        recognizes four room landmarks—<strong>Bed (ID 0)</strong>, <strong>Desk (ID 1)</strong>,
+        <strong>Corner (ID 2)</strong>, and <strong>Door (ID 3)</strong>—and autonomously runs
+        custom postures, around-the-corner room routes, prewarmed Edge-TTS voice lines, and a
+        synthesized vibratory snoring WAV.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#demos">Watch Live Room Demos ↓</a>
+        <a class="btn btn-secondary" href="#tag-map">View Tag Behavior Table ↓</a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/openpawpi/openpawpi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenPawPi on GitHub ↗
+        </a>
+      </div>
+
+      <div class="specs-grid" aria-label="Key AprilTag system metrics">
+        <div class="spec-item">
+          <span class="spec-label">Fiducial Family</span>
+          <span class="spec-value">AprilTag <code>tag36h11</code> (IDs 0–3)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Vision Pipeline</span>
+          <span class="spec-value">OpenCV 5.1.0 <code>ArucoDetector</code> · 3 Hz</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Voice &amp; Audio</span>
+          <span class="spec-value">Prewarmed Edge-TTS + Snoring WAV</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Verification</span>
+          <span class="spec-value">21/21 On-Pi Unit Tests + Live Runs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Demo Videos -->
+    <section class="section" id="demos" aria-labelledby="demos-heading">
+      <div class="section-header">
+        <h2 id="demos-heading">Live Autonomous Room Demos</h2>
+        <span class="section-meta">2026-12-23 · 2 Live Runs on PuppyPi</span>
+      </div>
+
+      <div class="timeline">
+        <!-- Demo 1: Corner Tag ID 2 -->
+        <article class="iteration-card">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v1">Demo 1 · Tag ID 2 (Corner)</span>
+              <h3>Corner Detection, <code>pee.d6ac</code> Action &amp; Room Transition</h3>
+            </div>
+            <span class="date-pill">2026-12-23 · 34 s</span>
+          </div>
+
+          <div class="iteration-layout-single">
+            <div class="iteration-notes">
+              <p>
+                PuppyPi locks onto printed <strong>AprilTag ID 2</strong> taped along the wall
+                corner, immediately speaks its prewarmed Edge-TTS line
+                (<em>"I want to pee in the corner."</em>), executes the
+                <code>pee.d6ac</code> hind-leg lift posture, and then pivots 90° to patrol along
+                the baseboard toward the doorway corner tag.
+              </p>
+              <ul>
+                <li><strong>Tag Lock &amp; Trigger:</strong> 3 Hz camera watcher detects <code>tag36h11</code> ID 2 cleanly against the white baseboard in indoor lighting.</li>
+                <li><strong>Synchronized Speech + Motion:</strong> Prewarmed Edge-TTS audio plays with zero cloud synthesis lag right as <code>pee.d6ac</code> lifts the rear leg.</li>
+                <li><strong>Autonomous Continuation:</strong> After recovering to a balanced stance, PuppyPi turns and walks smoothly down the wall to scan for the next landmark.</li>
+              </ul>
+            </div>
+
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/apriltag-corner-pee-poster.jpg"
+                >
+                  <source src="../assets/videos/apriltag-corner-pee.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>Demo 1</strong> · Tag ID 2 Corner (<code>pee.d6ac</code>)</span>
+                <span class="video-caption-meta">720p MP4 · 3.7 MB</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo 2: Desk Tag ID 1 -> Bed Tag ID 0 -->
+        <article class="iteration-card">
+          <div class="iteration-header">
+            <div class="iteration-title-group">
+              <span class="version-badge version-v3">Demo 2 · Tag ID 1 → ID 0</span>
+              <h3>Desk Around-the-Corner Route to Bed &amp; Vibratory Snoring</h3>
+            </div>
+            <span class="date-pill">2026-12-23 · 57 s</span>
+          </div>
+
+          <div class="iteration-layout-single">
+            <div class="iteration-notes">
+              <p>
+                Starting at the study desk, PuppyPi spots <strong>AprilTag ID 1 (Desk)</strong>,
+                announces <em>"I am so tired of studying. I want to sleep."</em>, and executes the
+                <strong>v2 around-the-corner route config</strong>—walking across the floor, turning
+                through the open bedroom doorway, and navigating straight to
+                <strong>AprilTag ID 0 (Bed)</strong> mounted on the side of the bed.
+              </p>
+              <ul>
+                <li><strong>Multi-Room Route Execution:</strong> The v2 Desk route chains straight segments and an around-the-corner turn through the doorway without bumping the frame.</li>
+                <li><strong>Bed Tag Acquisition (ID 0):</strong> Once inside the bedroom, PuppyPi aligns with Tag ID 0 on the bed skirt and transitions into <code>lie_down.d6ac</code>.</li>
+                <li><strong>Synthesized Snoring Audio:</strong> Plays a custom synthesized vibratory snoring WAV on arrival for a lifelike sleep behavior.</li>
+              </ul>
+            </div>
+
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/apriltag-desk-to-bed-route-poster.jpg"
+                >
+                  <source src="../assets/videos/apriltag-desk-to-bed-route.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>Demo 2</strong> · Desk (ID 1) → Bed (ID 0) &amp; Snoring</span>
+                <span class="video-caption-meta">720p MP4 · 7.0 MB</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tag Mapping Table -->
+    <section class="section" id="tag-map" aria-labelledby="tag-map-heading">
+      <div class="section-header">
+        <h2 id="tag-map-heading">AprilTag Room Landmark Map (<code>tag36h11</code>)</h2>
+        <span class="section-meta">4 Configured Room Behaviors</span>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Tag ID</th>
+              <th>Room Landmark</th>
+              <th>Action / Route</th>
+              <th>Audio &amp; Voice Line</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ID 0</code></td>
+              <td><strong>Bed</strong></td>
+              <td>Executes <code>lie_down.d6ac</code> resting posture in front of the bed</td>
+              <td>Prewarmed Edge-TTS sleep line + synthesized vibratory snoring WAV</td>
+            </tr>
+            <tr>
+              <td><code>ID 1</code></td>
+              <td><strong>Desk</strong></td>
+              <td>Runs <strong>v2 around-the-corner route config</strong> from study desk through the doorway toward the bedroom</td>
+              <td><em>"I am so tired of studying. I want to sleep."</em> (prewarmed Edge-TTS)</td>
+            </tr>
+            <tr>
+              <td><code>ID 2</code></td>
+              <td><strong>Corner</strong></td>
+              <td>Executes <code>pee.d6ac</code> hind-leg lift posture, then pivots to continue room patrol</td>
+              <td><em>"I want to pee in the corner."</em> (prewarmed Edge-TTS)</td>
+            </tr>
+            <tr>
+              <td><code>ID 3</code></td>
+              <td><strong>Door</strong></td>
+              <td>Runs <code>tail_wag_show</code> welcome routine using the 3D-printed articulated tail</td>
+              <td>Custom prewarmed Edge-TTS door greeting</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Engineering Architecture & Testing -->
+    <section class="section" id="architecture" aria-labelledby="arch-heading">
+      <div class="section-header">
+        <h2 id="arch-heading">System Architecture &amp; On-Pi Verification</h2>
+        <span class="section-meta">OpenCV 5.1.0 · Raspberry Pi 5</span>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <span class="tag tag-accent">Vision Pipeline</span>
+          <h3>3 Hz OpenCV 5.1.0 <code>ArucoDetector</code> Watcher</h3>
+          <p>
+            Instead of saturating the Raspberry Pi 5 CPU with full-framerate detection, the room
+            watcher samples PuppyPi's front camera at <strong>3 Hz</strong> using OpenCV 5.1.0's
+            <code>cv2.aruco.ArucoDetector</code> configured for <code>DICT_APRILTAG_36h11</code>.
+          </p>
+          <ul>
+            <li>Low CPU overhead leaves plenty of headroom for ROS 2 / gait control and local audio playback.</li>
+            <li>Cooldown and state guards prevent a single tag from re-triggering while an action or multi-step route is already executing.</li>
+          </ul>
+        </article>
+
+        <article class="decision-card">
+          <span class="tag tag-emerald">Audio &amp; Test Suite</span>
+          <h3>Prewarmed Edge-TTS, Snoring Synth &amp; 21/21 Unit Tests</h3>
+          <p>
+            All room voice lines are prewarmed with Edge-TTS and cached locally alongside a
+            programmatically synthesized vibratory snoring WAV so PuppyPi reacts instantaneously
+            even without waiting on network speech synthesis.
+          </p>
+          <ul>
+            <li><strong>21/21 on-Pi unit tests</strong> verify tag-to-behavior dispatch, cooldown handling, v2 Desk route configuration, and audio asset resolution directly on Raspberry Pi 5.</li>
+            <li>Pairs directly with the <a href="2026-12-23-tail-wag-summary.html">tip-proof articulated tail-wag controller</a> for Tag ID 3 (Door).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Related Portfolio Link -->
+    <section class="section" aria-labelledby="related-heading">
+      <div class="repo-callout">
+        <div>
+          <h3 id="related-heading">Next in Today's Autonomy Stack</h3>
+          <p>
+            Alongside visual AprilTag room behaviors, PuppyPi also identifies who is speaking
+            using local on-Pi <strong>Voice Fingerprint (Speaker) Recognition</strong>.
+          </p>
+        </div>
+        <a class="btn btn-light" href="voiceprint-recognition.html">
+          View Voice Fingerprint Demo →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="../index.html">← All Projects</a>
+        <a href="voiceprint-recognition.html">Voice Fingerprint Recognition</a>
+        <a href="2026-12-23-tail-wag-summary.html">2026-12-23 Summary</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

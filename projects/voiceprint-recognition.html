@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Voice Fingerprint (Speaker) Recognition — Andy's Lab</title>
+  <meta name="description" content="PuppyPi's local Voice Fingerprint (Speaker) Recognition system on Raspberry Pi 5: enrolled voiceprints in voices/registry.json recognizing Andy's voice locally across English and Chinese for personalized greetings and commands." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">← All Projects</a>
+        <a href="#live-demo">Live Demo</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← Back to Engineering Portfolio</a>
+
+    <!-- Project Hero -->
+    <section class="hero">
+      <div class="card-meta-row">
+        <span class="date-pill">2026-12-23</span>
+        <span class="tag tag-accent">On-Device Speaker ID</span>
+        <span class="tag tag-emerald">Bilingual Verified</span>
+        <span class="tag tag-amber">Raspberry Pi 5 Local</span>
+      </div>
+      <h1>Local Voice Fingerprint (Speaker) Recognition on OpenPawPi</h1>
+      <p class="hero-lead">
+        To make <strong>OpenPawPi (PuppyPi)</strong> recognize <em>who</em> is talking—not just
+        <em>what</em> is being said—I enrolled my voice fingerprint into PuppyPi's local speaker
+        registry (<code>voices/registry.json</code>). Running completely locally on the
+        <strong>Raspberry Pi 5</strong>, PuppyPi matches incoming audio against enrolled speaker
+        embeddings and greets me by name across both <strong>English and Chinese</strong>.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#live-demo">Watch Bilingual Voiceprint Demo ↓</a>
+        <a class="btn btn-secondary" href="#how-it-works">System Details ↓</a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/openpawpi/openpawpi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          OpenPawPi on GitHub ↗
+        </a>
+      </div>
+
+      <div class="specs-grid" aria-label="Voiceprint system specifications">
+        <div class="spec-item">
+          <span class="spec-label">Voiceprint Registry</span>
+          <span class="spec-value"><code>voices/registry.json</code> (Local)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Compute Target</span>
+          <span class="spec-value">On-Device Raspberry Pi 5</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Language Robustness</span>
+          <span class="spec-value">English &amp; Chinese Verified</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Privacy Model</span>
+          <span class="spec-value">100% Local Embedding Matching</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Demo Video -->
+    <section class="section" id="live-demo" aria-labelledby="demo-heading">
+      <div class="section-header">
+        <h2 id="demo-heading">Live Bilingual Voiceprint Recognition Demo</h2>
+        <span class="section-meta">2026-12-23 · On-Desk Live Test</span>
+      </div>
+
+      <article class="iteration-card">
+        <div class="iteration-header">
+          <div class="iteration-title-group">
+            <span class="version-badge version-v3">Live Verified · EN + ZH</span>
+            <h3>PuppyPi Identifies Andy's Voice in Both English and Chinese</h3>
+          </div>
+          <span class="date-pill">2026-12-23 · 20 s</span>
+        </div>
+
+        <div class="iteration-layout-single">
+          <div class="iteration-notes">
+            <p>
+              In this unedited desk test, I ask PuppyPi to identify my voice twice—first in
+              English and then in Mandarin Chinese—without saying my name in either prompt.
+              Because speaker verification compares acoustic voiceprint embeddings rather than
+              keywords, PuppyPi identifies me accurately in both languages.
+            </p>
+            <ul>
+              <li><strong>0:01 · English Prompt:</strong> <em>"Whose voice am I?"</em> → PuppyPi matches the enrolled voiceprint and responds: <strong><em>"Hello Andy. Woof!"</em></strong></li>
+              <li><strong>0:11 · Chinese Prompt:</strong> <em>"你知道我的声音是谁吗？"</em> (<em>"Do you know whose voice this is?"</em>) → PuppyPi matches the same voiceprint cross-lingually and replies: <strong><em>"Woof! I'm listening, Andy!"</em></strong></li>
+              <li><strong>Low-Latency Local Loop:</strong> Speaker scoring runs directly on the Raspberry Pi 5 so personalized greetings and owner-aware commands feel immediate.</li>
+            </ul>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="../assets/images/voiceprint-recognition-demo-poster.jpg"
+              >
+                <source src="../assets/videos/voiceprint-recognition-demo.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="video-caption">
+              <span><strong>Live Test</strong> · Bilingual Speaker ID (EN + ZH)</span>
+              <span class="video-caption-meta">720p MP4 · 3.2 MB</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+      <div class="section-header">
+        <h2 id="how-heading">How Local Speaker Recognition Works</h2>
+        <span class="section-meta">Enrollment · Verification · Personalization</span>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <span class="tag tag-accent">Enrollment &amp; Storage</span>
+          <h3>Local Voiceprint Registry (<code>voices/registry.json</code>)</h3>
+          <p>
+            Each family member or operator can be enrolled by recording short calibration samples
+            on PuppyPi. The extracted speaker embedding vector is saved locally in
+            <code>voices/registry.json</code> on the Raspberry Pi 5—keeping voice biometric data
+            on the robot instead of sending it to a cloud account.
+          </p>
+          <ul>
+            <li>Supports multiple named profiles with configurable similarity thresholds to reject unknown speakers.</li>
+            <li>Language-independent acoustic features mean a single enrollment works across English and Chinese commands.</li>
+          </ul>
+        </article>
+
+        <article class="decision-card">
+          <span class="tag tag-emerald">Interactive Robotics</span>
+          <h3>Personalized Greetings &amp; Owner-Aware Commands</h3>
+          <p>
+            When PuppyPi captures a spoken utterance, the speaker-recognition module scores the
+            audio against <code>voices/registry.json</code> and attaches the matched speaker name
+            to the dialogue context.
+          </p>
+          <ul>
+            <li>Enables PuppyPi to greet Andy by name automatically (<em>"Hello Andy. Woof!"</em> / <em>"I'm listening, Andy!"</em>).</li>
+            <li>Lays the foundation for role-based robot behaviors and personalized routines alongside <a href="apriltag-room-behaviors.html">AprilTag room navigation</a>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Related Portfolio Link -->
+    <section class="section" aria-labelledby="related-heading">
+      <div class="repo-callout">
+        <div>
+          <h3 id="related-heading">Explore More OpenPawPi Autonomy</h3>
+          <p>
+            See how PuppyPi pairs local voice intelligence with FTC-style
+            <code>tag36h11</code> AprilTag vision for autonomous room behaviors.
+          </p>
+        </div>
+        <a class="btn btn-light" href="apriltag-room-behaviors.html">
+          View AprilTag Room Behaviors →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="../index.html">← All Projects</a>
+        <a href="apriltag-room-behaviors.html">AprilTag Room Behaviors</a>
+        <a href="2026-12-23-tail-wag-summary.html">2026-12-23 Summary</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

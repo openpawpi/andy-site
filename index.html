@@ -105,10 +105,58 @@
     <section class="section" id="portfolio" aria-labelledby="portfolio-heading">
       <div class="section-header">
         <h2 id="portfolio-heading">Engineering Portfolio by Date</h2>
-        <span class="section-meta">3 published builds · chronological log</span>
+        <span class="section-meta">5 published builds · chronological log</span>
       </div>
 
       <div class="project-list">
+        <a class="project-row project-row-with-thumb" href="projects/voiceprint-recognition.html">
+          <time class="project-row-date" datetime="2026-12-23">2026-12-23</time>
+          <div class="project-row-thumb">
+            <img
+              src="assets/images/voiceprint-recognition-demo-poster.jpg"
+              alt="OpenPawPi robot dog on Andy's desk running local bilingual voice fingerprint speaker recognition"
+              style="object-fit: cover; object-position: 50% 58%; border-radius: 4px;"
+            />
+          </div>
+          <div>
+            <p class="project-row-title">Local Voice Fingerprint (Speaker) Recognition on OpenPawPi</p>
+            <p class="project-row-desc">
+              On-device Raspberry Pi 5 speaker identification using enrolled voiceprints in <code>voices/registry.json</code>—recognizing Andy's voice locally across both English and Chinese for personalized greetings and commands.
+            </p>
+            <div class="project-row-tags">
+              <span class="tag tag-accent">Voiceprint ID</span>
+              <span class="tag tag-emerald">Bilingual EN/ZH</span>
+              <span class="tag tag-amber">Raspberry Pi 5</span>
+              <span class="tag">Live Video</span>
+            </div>
+          </div>
+          <span class="project-row-arrow">Read log →</span>
+        </a>
+
+        <a class="project-row project-row-with-thumb" href="projects/apriltag-room-behaviors.html">
+          <time class="project-row-date" datetime="2026-12-23">2026-12-23</time>
+          <div class="project-row-thumb">
+            <img
+              src="assets/images/apriltag-desk-to-bed-route-poster.jpg"
+              alt="OpenPawPi robot dog standing in front of AprilTag ID 0 on the bed during its autonomous room behavior run"
+              style="object-fit: cover; object-position: 48% 36%; border-radius: 4px;"
+            />
+          </div>
+          <div>
+            <p class="project-row-title">FTC-Style AprilTag Room Behaviors (<code>tag36h11</code>)</p>
+            <p class="project-row-desc">
+              OpenCV 5.1.0 <code>ArucoDetector</code> 3 Hz live camera watcher mapping four room landmarks—Bed (ID 0, <code>lie_down.d6ac</code> + vibratory snoring), Desk (ID 1, v2 around-the-corner route), Corner (ID 2, <code>pee.d6ac</code>), and Door (ID 3, <code>tail_wag_show</code>)—verified with 21/21 on-Pi unit tests and 2 live room demos.
+            </p>
+            <div class="project-row-tags">
+              <span class="tag tag-accent">FTC Vision</span>
+              <span class="tag tag-emerald">AprilTag tag36h11</span>
+              <span class="tag tag-amber">21/21 Tests</span>
+              <span class="tag">2 Live Videos</span>
+            </div>
+          </div>
+          <span class="project-row-arrow">Read log →</span>
+        </a>
+
         <a class="project-row project-row-with-thumb" href="projects/2026-12-23-tail-wag-summary.html">
           <time class="project-row-date" datetime="2026-12-23">2026-12-23</time>
           <div class="project-row-thumb">
@@ -219,6 +267,8 @@
     <div class="container footer-inner">
       <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
       <div class="footer-links">
+        <a href="projects/voiceprint-recognition.html">Voiceprint Recognition</a>
+        <a href="projects/apriltag-room-behaviors.html">AprilTag Room Behaviors</a>
         <a href="projects/2026-12-23-tail-wag-summary.html">2026-12-23 Summary</a>
         <a href="projects/movable-tail-triangle-connector.html">Movable Tail Redesign</a>
         <a href="projects/tail-engineering.html">Tail Engineering</a>
