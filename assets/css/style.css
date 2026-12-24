@@ -858,9 +858,9 @@ a.project-row:hover {
 }
 
 .version-v3 {
-  background: var(--surface-subtle);
-  color: var(--ink-muted);
-  border: 1px dashed var(--border-strong);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid #a7f3d0;
 }
 
 .iteration-card h3 {

@@ -17,6 +17,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html">← All Projects</a>
+        <a href="#live-demo">Live Demo</a>
         <a href="#cad-fit">CAD &amp; Fit</a>
         <a href="#motion-control">Motion</a>
         <a href="#voice-audio">Voice &amp; Audio</a>
@@ -44,7 +45,8 @@
         <strong>OpenPawPi (PuppyPi)</strong> robot dog and published across public GitHub PRs.
       </p>
       <div class="action-row">
-        <a class="btn btn-primary" href="#cad-fit">CAD &amp; Fit Tuning ↓</a>
+        <a class="btn btn-primary" href="#live-demo">Watch Live Demo ↓</a>
+        <a class="btn btn-secondary" href="#cad-fit">CAD &amp; Fit Tuning ↓</a>
         <a class="btn btn-secondary" href="#motion-control">Tip-Proof Motion ↓</a>
         <a class="btn btn-secondary" href="#voice-audio">Voice &amp; Boot Audio ↓</a>
         <a class="btn btn-secondary" href="#github-prs">Open-Source PRs ↓</a>
@@ -70,6 +72,59 @@
       </div>
     </section>
 
+    <!-- Live Quadruped Tail-Wag Demo -->
+    <section class="section" id="live-demo" aria-labelledby="live-demo-heading">
+      <div class="section-header">
+        <h2 id="live-demo-heading">Live Quadruped Tail-Wag Demo</h2>
+        <span class="section-meta">v3 Articulated Tail · Clip 0321</span>
+      </div>
+
+      <article class="iteration-card">
+        <div class="iteration-header">
+          <div class="iteration-title-group">
+            <span class="version-badge version-v3">v3 · Live Verified</span>
+            <h3>Articulated Movable Tail + Tip-Proof Wagging on OpenPawPi</h3>
+          </div>
+          <span class="date-pill">2026-12-23 · Clip 0321</span>
+        </div>
+
+        <div class="iteration-layout-single">
+          <div class="iteration-notes">
+            <p>
+              Watch the finished result of today's full-stack sprint in action: Andy's 5-segment
+              articulated movable tail mounted via the binary-search-tuned
+              <strong><code>v5</code> triangular plug</strong> (<code>~8.90 &times; 5.60 mm</code>
+              Bambu Lab A1 PLA sweet spot), executing the tip-proof tuned quadruped tail-wag motion
+              while staying completely upright on the desk.
+            </p>
+            <ul>
+              <li><strong>Mechanical Fit:</strong> Zero-support 35° triangular socket + <code>v5</code> plug holds tightly through vigorous lateral wag cycles.</li>
+              <li><strong>Stability Tuning:</strong> Low-CG stance with 60% ramp-in/ramp-out easing transfers roll momentum smoothly into the hinged tail segments without tipping.</li>
+              <li><strong>Full Timeline:</strong> Also archived in the <a href="tail-engineering.html#v3-demo">v1–v3 Tail Engineering Timeline →</a></li>
+            </ul>
+          </div>
+
+          <div class="video-card">
+            <div class="video-frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster="../assets/images/tail-v3-0321-poster.jpg"
+              >
+                <source src="../assets/videos/tail-v3-0321.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="video-caption">
+              <span><strong>v3</strong> · Quadruped Tail-Wag Demo (0321)</span>
+              <span class="video-caption-meta">720p MP4 · 3.8 MB</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <!-- Visual Context Cards -->
     <section class="section" aria-labelledby="visual-heading">
       <div class="section-header">
@@ -92,7 +147,7 @@
               Mounted rear-deck tail interface tested through v1–v2 hardware builds and today's
               live quadruped wag-stability &amp; voice-trigger trials.
             </div>
-            <a class="render-open-link" href="tail-engineering.html">Tail v1–v2 Log →</a>
+            <a class="render-open-link" href="tail-engineering.html">Tail v1–v3 Log →</a>
           </figcaption>
         </figure>
 
@@ -465,7 +520,7 @@
         <div>
           <h3>Explore the Detailed Tail Engineering Logs</h3>
           <p>
-            Dive deeper into the 3D-printed tail build history—from the v1–v2 test videos and
+            Dive deeper into the 3D-printed tail build history—from the v1–v3 test videos and
             Pikachu-style fixed tail to the parametric triangular-socket CAD verification renders.
           </p>
         </div>
@@ -474,7 +529,7 @@
             Movable Tail CAD Log →
           </a>
           <a class="btn btn-outline-light" href="tail-engineering.html">
-            Tail v1–v2 Videos →
+            Tail v1–v3 Videos →
           </a>
         </div>
       </div>
@@ -487,7 +542,7 @@
       <div class="footer-links">
         <a href="../index.html">← All Projects</a>
         <a href="movable-tail-triangle-connector.html">Movable Tail CAD</a>
-        <a href="tail-engineering.html">Tail v1–v2</a>
+        <a href="tail-engineering.html">Tail v1–v3</a>
         <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
         <a href="https://github.com/openpawpi/andy-site" target="_blank" rel="noopener noreferrer">Site Source ↗</a>
       </div>

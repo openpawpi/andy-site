@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpenPawPi 3D-Printed Tail Engineering — Andy's Lab</title>
-  <meta name="description" content="Andy's engineering log for the OpenPawPi 3D-printed robot dog tail: v1 motion &amp; balance tests (0312/0313), v2 Pikachu-style fixed tail (0316), CAD previews, and v3 roadmap." />
+  <meta name="description" content="Andy's engineering log for the OpenPawPi 3D-printed robot dog tail: v1 motion &amp; balance tests (0312/0313), v2 Pikachu-style fixed tail (0316), and v3 live articulated tail-wag demo (0321)." />
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
@@ -29,18 +29,19 @@
     <!-- Project Hero -->
     <section class="hero">
       <div class="card-meta-row">
-        <span class="date-pill">2026-12-22</span>
+        <span class="date-pill">2026-12-22 – 12-23</span>
         <span class="tag tag-accent">OpenPawPi Hardware</span>
-        <span class="tag tag-amber">v2 Fixed Tail · Pikachu Style</span>
+        <span class="tag tag-emerald">v3 Live Articulated Tail</span>
         <span class="tag">Onshape + Bambu Lab A1</span>
       </div>
       <h1>OpenPawPi 3D-Printed Tail Engineering</h1>
       <p class="hero-lead">
         Designing, 3D-printing, and iterating a custom tail for the <strong>OpenPawPi</strong>
         (Hiwonder PuppyPi) robot dog. Starting with <strong>v1 baseline motion and clearance tests</strong>
-        (clips 0312 &amp; 0313), I iterated into a mounted <strong>v2 fixed tail shaped like a Pikachu
-        lightning-bolt tail</strong> (<code>rotatedtriangle taildog.3mf</code>, clip 0316) with a
-        rotated-triangle mounting cutout, and mapped out the next v3 iteration.
+        (clips 0312 &amp; 0313), advancing to a mounted <strong>v2 fixed tail shaped like a Pikachu
+        lightning-bolt tail</strong> (<code>rotatedtriangle taildog.3mf</code>, clip 0316), and
+        culminating in the live <strong>v3 articulated movable tail-wag demo</strong> (clip 0321)
+        with a binary-search-tuned triangular plug and tip-proof quadruped wagging motion.
       </p>
       <div class="action-row">
         <a class="btn btn-primary" href="#timeline">Jump to Iteration Videos ↓</a>
@@ -156,7 +157,7 @@
     <section class="section" id="timeline" aria-labelledby="timeline-heading">
       <div class="section-header">
         <h2 id="timeline-heading">Engineering Iteration Timeline</h2>
-        <span class="section-meta">v1 → v2 → v3 Coming Soon</span>
+        <span class="section-meta">v1 → v2 → v3 Live Demo</span>
       </div>
 
       <div class="timeline">
@@ -265,33 +266,48 @@
           </div>
         </article>
 
-        <!-- v3: Coming Soon Placeholder -->
-        <article class="iteration-card iteration-placeholder">
+        <!-- v3: Live Articulated Movable Tail-Wag Demo (0321) -->
+        <article class="iteration-card" id="v3-demo">
           <div class="iteration-header">
             <div class="iteration-title-group">
-              <span class="version-badge version-v3">v3 · Coming Soon</span>
-              <h3>Next Tail Iteration — More to Be Added</h3>
+              <span class="version-badge version-v3">v3 · Articulated Tail</span>
+              <h3>v3 Quadruped Tail-Wag Demo (Clip 0321)</h3>
             </div>
-            <span class="tag tag-mono">Planned</span>
+            <span class="date-pill">2026-12-23 · Clip 0321</span>
           </div>
 
-          <p style="margin: 0; color: var(--ink-secondary);">
-            Work is already underway on the next revision of Andy's OpenPawPi tail. Upcoming updates
-            will be logged right here with new test videos and CAD files:
-          </p>
+          <div class="iteration-layout-single">
+            <div class="iteration-notes">
+              <p>
+                Andy's live articulated movable tail mounted on OpenPawPi (PuppyPi) using the
+                redesigned zero-support 35° triangular socket and the binary-search-tuned
+                <strong><code>v5</code> triangular plug</strong> (<code>~8.90 &times; 5.60 mm</code>
+                Bambu Lab A1 PLA friction-fit sweet spot), paired with the
+                <strong>tip-proof tuned tail-wag motion</strong> controller.
+              </p>
+              <ul>
+                <li><strong>Articulated Hardware:</strong> 5-segment print-in-place movable tail (<code>puppypi_tail_black_triangle_connector.3mf</code>) locked firmly onto the rear mount with zero support material.</li>
+                <li><strong>Tip-Proof Wag Control:</strong> Low-CG stance (<code>-8.2</code> to <code>-9.0 cm</code>) with 60% ramp-in/ramp-out easing keeps PuppyPi completely upright while whipping the articulated segments side to side.</li>
+                <li><strong>Full Engineering Logs:</strong> Read the <a href="movable-tail-triangle-connector.html">movable tail CAD breakdown</a> and the <a href="2026-12-23-tail-wag-summary.html">2026-12-23 daily engineering summary</a>.</li>
+              </ul>
+            </div>
 
-          <div class="roadmap-list">
-            <div class="roadmap-item">
-              <strong>Articulated / Wagging Mechanism</strong>
-              Exploring hinged tail joints and potential servo-driven wagging synchronized with OpenPawPi emotions.
-            </div>
-            <div class="roadmap-item">
-              <strong>Refined Mount Tolerances</strong>
-              Recording exact print time, filament weight, and dialed-in clearance notes from PuppyPi test fits.
-            </div>
-            <div class="roadmap-item">
-              <strong>Standalone STL Exports</strong>
-              Publishing raw <code>.stl</code> files alongside Bambu <code>.3mf</code> profiles under <code>hardware/tail/stl/</code>.
+            <div class="video-card">
+              <div class="video-frame">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="../assets/images/tail-v3-0321-poster.jpg"
+                >
+                  <source src="../assets/videos/tail-v3-0321.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
+              <div class="video-caption">
+                <span><strong>v3</strong> · Quadruped Tail-Wag Demo (0321)</span>
+                <span class="video-caption-meta">720p MP4 · 3.8 MB</span>
+              </div>
             </div>
           </div>
         </article>
