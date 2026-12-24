@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-23 Tail-Wag &amp; OpenPawPi Engineering Summary — Andy's Lab</title>
+  <meta name="description" content="FTC-style daily engineering summary for 2026-12-23: articulated PuppyPi tail CAD and Bambu A1 binary-search fit tuning, tip-proof quadruped tail-wag motion control with boosted helicopter mode, 4-level bilingual voice triggers, and root-cause fix for PuppyPi's Wi-Fi Connected boot sound." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">AL</span>
+        <span>Andy's Lab</span>
+        <span class="brand-domain">andy.openpawpi.com</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html">← All Projects</a>
+        <a href="#cad-fit">CAD &amp; Fit</a>
+        <a href="#motion-control">Motion</a>
+        <a href="#voice-audio">Voice &amp; Audio</a>
+        <a href="#github-prs">GitHub PRs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← Back to Engineering Portfolio</a>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card-meta-row">
+        <span class="date-pill">2026-12-23</span>
+        <span class="tag tag-accent">Daily Engineering Summary</span>
+        <span class="tag tag-emerald">Full-Stack Robotics Sprint</span>
+        <span class="tag tag-amber">Live Verified on PuppyPi</span>
+      </div>
+      <h1>2026-12-23 Tail-Wag &amp; OpenPawPi Engineering Summary</h1>
+      <p class="hero-lead">
+        End-to-end robotics engineering log covering mechanical CAD &amp; real-world Bambu Lab A1
+        tolerance tuning, tip-proof quadruped tail-wag motion control, 4-level bilingual voice
+        fast-path triggers, and a root-cause boot-audio fix—all tested live on the
+        <strong>OpenPawPi (PuppyPi)</strong> robot dog and published across public GitHub PRs.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href="#cad-fit">CAD &amp; Fit Tuning ↓</a>
+        <a class="btn btn-secondary" href="#motion-control">Tip-Proof Motion ↓</a>
+        <a class="btn btn-secondary" href="#voice-audio">Voice &amp; Boot Audio ↓</a>
+        <a class="btn btn-secondary" href="#github-prs">Open-Source PRs ↓</a>
+      </div>
+
+      <div class="specs-grid" aria-label="Key verified engineering metrics">
+        <div class="spec-item">
+          <span class="spec-label">Bambu A1 Friction Fit</span>
+          <span class="spec-value">~8.90 &times; 5.60 mm (v5 +0.25 mm)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Helicopter Wag Mode</span>
+          <span class="spec-value">0.20 rad Roll · -8.2 cm CG · Upright</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Voice Fast-Path</span>
+          <span class="spec-value">4 Bilingual Levels · 144/144 Tests</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Boot Audio Fix</span>
+          <span class="spec-value">English sid=0 + 250 ms Pad · Verified</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Context Cards -->
+    <section class="section" aria-labelledby="visual-heading">
+      <div class="section-header">
+        <h2 id="visual-heading">Hardware &amp; CAD Reference Snapshots</h2>
+        <span class="section-meta">Linked Detail Logs</span>
+      </div>
+
+      <div class="decision-grid">
+        <figure class="render-figure">
+          <div class="preview-frame">
+            <img
+              class="cover"
+              src="../assets/images/tail-v1-poster-highlighted.jpg"
+              alt="OpenPawPi robot dog with 3D-printed tail mounted at the rear deck"
+            />
+          </div>
+          <figcaption class="render-caption">
+            <div class="render-caption-text">
+              <strong>OpenPawPi Robot Dog Hardware Platform</strong>
+              Mounted rear-deck tail interface tested through v1–v2 hardware builds and today's
+              live quadruped wag-stability &amp; voice-trigger trials.
+            </div>
+            <a class="render-open-link" href="tail-engineering.html">Tail v1–v2 Log →</a>
+          </figcaption>
+        </figure>
+
+        <figure class="render-figure">
+          <div class="preview-frame cad-grid">
+            <img
+              class="contain"
+              src="../assets/images/movable-tail-overview.png"
+              alt="Multi-angle CAD verification render of the redesigned articulated PuppyPi tail with 35-degree triangular socket"
+            />
+          </div>
+          <figcaption class="render-caption">
+            <div class="render-caption-text">
+              <strong>Articulated Movable Tail CAD (PR #4)</strong>
+              Zero-support triangular socket replacing the fragile <code>0.96 mm</code> clip,
+              verified for <code>0.000 mm³</code> collision across all 4 hinges.
+            </div>
+            <a class="render-open-link" href="movable-tail-triangle-connector.html">Full CAD Log →</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 1. CAD & Binary-Search Fit Tuning -->
+    <section class="section" id="cad-fit" aria-labelledby="cad-heading">
+      <div class="section-header">
+        <h2 id="cad-heading">1. 3D-Printed Tail &amp; Binary-Search Fit Tuning</h2>
+        <span class="section-meta">CAD / Hardware · Bambu Lab A1 PLA</span>
+      </div>
+
+      <div class="content-card">
+        <div class="card-meta-row">
+          <span class="tag tag-accent">openpawpi PR #4</span>
+          <span class="tag tag-emerald">0.000 mm³ Hinge Collision</span>
+          <span class="tag">Zero Supports · &le; 35° Overhang</span>
+        </div>
+        <h3>Triangular Socket Redesign (<code>puppypi_tail_black_triangle_connector.3mf</code>)</h3>
+        <p style="margin: 0; color: var(--ink-secondary);">
+          Replaced the fragile <code>0.96 mm</code> overhanging snap-clip on the articulated PuppyPi
+          tail with a sturdy triangular socket matching <code>openpawpi</code> PR #3's corrected
+          <code>rotatedtriangle-taildog.3mf</code> orientation (apex pointing forward toward the
+          head). Geometry verification confirmed <code>&ge; 2.71 mm</code> walls,
+          <code>&le; 35°</code> overhang for zero-support FDM printing, and
+          <code>0.000 mm³</code> collision across all 4 print-in-place hinges.
+          See the <a href="movable-tail-triangle-connector.html">dedicated movable tail CAD page</a>
+          for full cross-sections and the downloadable <code>.3mf</code>.
+        </p>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Plug Revision</th>
+              <th>Cross-Section (Base &times; Alt)</th>
+              <th>Offset vs. Nominal Socket</th>
+              <th>Real-World Bambu Lab A1 PLA Fit Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>v2</code></td>
+              <td><code>8.284 &times; 5.160 mm</code></td>
+              <td><code>-0.12 mm/face</code> clearance</td>
+              <td>Too loose — slipped off the socket during handling.</td>
+            </tr>
+            <tr>
+              <td><code>v3</code></td>
+              <td><code>8.784 &times; 5.471 mm</code></td>
+              <td><code>0.00 mm</code> exact nominal hole</td>
+              <td>Still loose in real PLA print due to FDM dimensional shrinkage.</td>
+            </tr>
+            <tr>
+              <td><code>v4</code></td>
+              <td><code>9.284 &times; 5.971 mm</code></td>
+              <td><code>+0.50 mm</code> oversized</td>
+              <td>Too tight — would not insert into the triangular socket.</td>
+            </tr>
+            <tr>
+              <td><strong><code>v5</code> (Sweet Spot)</strong></td>
+              <td><strong><code>9.034 &times; 5.721 mm</code></strong></td>
+              <td><strong><code>+0.25 mm</code> binary-search midpoint</strong></td>
+              <td>
+                <strong>Attached tightly after a tiny trim</strong> — pinpointing the real
+                <code>~8.90 &times; 5.60 mm</code> Bambu A1 PLA friction-fit sweet spot
+                (<code>generate_matching_plug.py</code>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Tip-Proof Tail-Wag Motion Control -->
+    <section class="section" id="motion-control" aria-labelledby="motion-heading">
+      <div class="section-header">
+        <h2 id="motion-heading">2. Tip-Proof Tail-Wag Motion Control</h2>
+        <span class="section-meta">openpawpi-skills PR #3 · CI 2/2 Passed</span>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <span class="version-badge version-v1">Robotics Trade-Off</span>
+          <h3>Expressive Wag vs. Quadruped Tipping</h3>
+          <p>
+            Fast lateral body rolls make an articulated tail whip expressively, but abrupt step
+            transitions create angular momentum spikes that can tip a small quadruped sideways.
+          </p>
+          <ul>
+            <li>
+              <strong>Low Center of Gravity:</strong> Held stance height between
+              <code>-8.2 cm</code> and <code>-9.0 cm</code> with <code>x_shift = 0.8</code> to keep
+              the support polygon grounded.
+            </li>
+            <li>
+              <strong>60% Ramp-In / Ramp-Out Easing:</strong> Applied 60% amplitude easing on the
+              first and last wag steps to eliminate start/stop inertia spikes.
+            </li>
+          </ul>
+        </article>
+
+        <article class="decision-card">
+          <span class="version-badge version-v2">Live Verification &amp; CI</span>
+          <h3>Boosted Helicopter Mode — Completely Upright</h3>
+          <p>
+            Tuned all 4 intensity profiles in <code>tail_wag_show</code> and pushed the top-tier
+            <strong><code>helicopter</code></strong> mode to maximum expressive roll while
+            preserving stability:
+          </p>
+          <ul>
+            <li>
+              <strong>Boosted Parameters:</strong> <code>roll = 0.20 rad</code>,
+              <code>pitch = 0.08</code>, <code>-8.2 cm</code> CG, <code>6 cycles</code>,
+              <code>275 ms</code> <code>run_time</code>.
+            </li>
+            <li>
+              <strong>Verified Live:</strong> Tested directly on PuppyPi — stayed completely upright
+              through all 6 cycles.
+            </li>
+            <li>
+              <strong>CI Status:</strong> <code>Validate Skills Registry</code> CI passed
+              <strong>2/2</strong> checks.
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Wag Profile</th>
+              <th>Roll Amplitude</th>
+              <th>Stance &amp; Motion Tuning</th>
+              <th>Behavior &amp; Stability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>gentle</code></td>
+              <td><code>0.07 rad</code></td>
+              <td>Low CG (<code>-8.2</code> to <code>-9.0 cm</code>), <code>x_shift = 0.8</code>, 60% ramp easing</td>
+              <td>Subtle, calm wag with zero chassis wobble.</td>
+            </tr>
+            <tr>
+              <td><code>normal</code></td>
+              <td><code>0.11 rad</code></td>
+              <td>Low CG, <code>x_shift = 0.8</code>, 60% ramp-in / ramp-out easing</td>
+              <td>Balanced default wag for everyday voice greetings.</td>
+            </tr>
+            <tr>
+              <td><code>excited</code></td>
+              <td><code>0.14 rad</code></td>
+              <td>Low CG, <code>x_shift = 0.8</code>, 60% ramp-in / ramp-out easing</td>
+              <td>Energetic, wider sweep without lateral foot lift.</td>
+            </tr>
+            <tr>
+              <td><strong><code>helicopter</code></strong></td>
+              <td><strong><code>0.20 rad</code></strong></td>
+              <td><strong><code>pitch 0.08</code> · <code>-8.2 cm</code> CG · <code>6 cycles</code> · <code>275 ms</code> run_time</strong></td>
+              <td><strong>Boosted max-expression wag — verified live on PuppyPi staying completely upright.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 4-Level Bilingual Voice Triggers & 4. Boot Sound Root-Cause Fix -->
+    <section class="section" id="voice-audio" aria-labelledby="voice-heading">
+      <div class="section-header">
+        <h2 id="voice-heading">3. Bilingual Voice Fast-Path &amp; 4. Boot Audio Root-Cause Fix</h2>
+        <span class="section-meta">openpawpi PR #5 + PR #6</span>
+      </div>
+
+      <div class="content-card" style="margin-bottom: 1.15rem;">
+        <div class="card-meta-row">
+          <span class="tag tag-accent">openpawpi PR #5</span>
+          <span class="tag tag-emerald">144/144 Unit Tests Passing</span>
+          <span class="tag">Bidirectional Sync-Safety</span>
+        </div>
+        <h3>4-Level Bilingual Voice Triggers (<code>brain/fast_path.py</code>)</h3>
+        <p style="margin: 0; color: var(--ink-secondary);">
+          Following our bidirectional sync-safety rule (always inspect and pull on-robot edits before
+          syncing back), we first pulled PuppyPi's live Chinese/English fast-path triggers
+          (<code>"摇尾巴"</code>, <code>"wag your tail"</code>, and the <code>"popppy"</code> wake
+          word). We then upgraded <code>brain/fast_path.py</code> from a hardcoded
+          <code>normal</code> wag to full 4-level bilingual intensity dispatch—passing
+          <strong>144/144</strong> unit tests and verified live on <code>puppypi</code>.
+        </p>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Intensity Level</th>
+                <th>Chinese Trigger</th>
+                <th>English Trigger</th>
+                <th>Mapped Skill Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Level 1 · <code>gentle</code></td>
+                <td><code>"轻轻摇尾巴"</code></td>
+                <td><code>"gentle"</code></td>
+                <td><code>tail_wag_show</code> (<code>0.07 rad</code>)</td>
+              </tr>
+              <tr>
+                <td>Level 2 · <code>normal</code></td>
+                <td><code>"摇尾巴"</code></td>
+                <td><code>"normal"</code> / <code>"wag your tail"</code></td>
+                <td><code>tail_wag_show</code> (<code>0.11 rad</code>)</td>
+              </tr>
+              <tr>
+                <td>Level 3 · <code>excited</code></td>
+                <td><code>"用力摇尾巴"</code></td>
+                <td><code>"excited"</code></td>
+                <td><code>tail_wag_show</code> (<code>0.14 rad</code>)</td>
+              </tr>
+              <tr>
+                <td>Level 4 · <code>helicopter</code></td>
+                <td><code>"直升机摇尾巴"</code></td>
+                <td><code>"helicopter"</code></td>
+                <td><code>tail_wag_show</code> (<code>0.20 rad</code>, 6 cycles)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision-card">
+          <span class="version-badge version-v1">4 · Root Cause (Boot Audio)</span>
+          <h3>Why "Wi-Fi Connected!" Sounded Garbled</h3>
+          <p>
+            On startup, <code>WiFiAnnouncer</code> attempted to speak
+            <code>"WiFi connected!"</code> before online Edge-TTS finished initializing:
+          </p>
+          <ul>
+            <li>
+              <strong>Wrong Offline Speaker:</strong> The offline Kokoro fallback used Chinese
+              speaker <code>sid=50</code>, which dropped <code>"WiFi"</code> and garbled
+              <code>"connected"</code>.
+            </li>
+            <li>
+              <strong>Poisoned Permanent Cache:</strong> That broken WAV was saved to the audio
+              cache without leading silence, causing every subsequent boot to replay the same
+              clipped, garbled announcement.
+            </li>
+          </ul>
+        </article>
+
+        <article class="decision-card">
+          <span class="version-badge version-v2">Fix &amp; Live STT Verification</span>
+          <h3>Clean English Playback (<code>feat/fix-connected-sound</code>)</h3>
+          <p>
+            Fixed both the TTS fallback path and the boot-time audio pipeline so announcements are
+            consistently crisp:
+          </p>
+          <ul>
+            <li>
+              <strong>Pronunciation &amp; Fallback:</strong> Normalized <code>WiFi</code> &rarr;
+              <code>Wi-Fi</code> and switched English Kokoro fallback to native English
+              <code>sid=0</code>.
+            </li>
+            <li>
+              <strong>Audio Pipeline Hygiene:</strong> Added <code>250 ms</code> leading silence
+              padding, cleared the stale cached WAV, and prewarmed
+              <code>en-US-BrianMultilingualNeural</code>.
+            </li>
+            <li>
+              <strong>End-to-End Robot Proof:</strong> Verified live playback on PuppyPi—standby
+              STT cleanly transcribed <code>"Wifi connected."</code>.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Open-Source PRs & Portfolio Links -->
+    <section class="section" id="github-prs" aria-labelledby="prs-heading">
+      <div class="section-header">
+        <h2 id="prs-heading">5. Open-Source GitHub Pull Requests &amp; Related Logs</h2>
+        <span class="section-meta">Public Engineering Record · 2026-12-23</span>
+      </div>
+
+      <div class="project-list">
+        <a class="project-row" href="https://github.com/openpawpi/openpawpi/pull/3" target="_blank" rel="noopener noreferrer">
+          <span class="project-row-date">PR #3 · Merged</span>
+          <div>
+            <p class="project-row-title">openpawpi/openpawpi — Corrected Rotated Triangle Tail Mount</p>
+            <p class="project-row-desc">
+              Fixed triangle cutout orientation (<code>rotatedtriangle-taildog.3mf</code>) with apex
+              pointing forward toward PuppyPi's head.
+            </p>
+          </div>
+          <span class="project-row-arrow">View PR ↗</span>
+        </a>
+
+        <a class="project-row" href="https://github.com/openpawpi/openpawpi/pull/4" target="_blank" rel="noopener noreferrer">
+          <span class="project-row-date">PR #4 · CAD</span>
+          <div>
+            <p class="project-row-title">openpawpi/openpawpi — Movable PuppyPi Tail Triangular Connector</p>
+            <p class="project-row-desc">
+              Articulated 5-part print-in-place tail (<code>puppypi_tail_black_triangle_connector.3mf</code>)
+              with zero-support triangular socket and matching plug fit tuning.
+            </p>
+          </div>
+          <span class="project-row-arrow">View PR ↗</span>
+        </a>
+
+        <a class="project-row" href="https://github.com/openpawpi/openpawpi/pull/5" target="_blank" rel="noopener noreferrer">
+          <span class="project-row-date">PR #5 · Voice</span>
+          <div>
+            <p class="project-row-title">openpawpi/openpawpi — 4-Level Bilingual Tail-Wag Fast-Path</p>
+            <p class="project-row-desc">
+              Synced on-robot triggers and upgraded <code>brain/fast_path.py</code> to 4 bilingual
+              intensity levels with 144/144 unit tests passing.
+            </p>
+          </div>
+          <span class="project-row-arrow">View PR ↗</span>
+        </a>
+
+        <a class="project-row" href="https://github.com/openpawpi/openpawpi-skills/pull/3" target="_blank" rel="noopener noreferrer">
+          <span class="project-row-date">Skills PR #3</span>
+          <div>
+            <p class="project-row-title">openpawpi/openpawpi-skills — Tip-Proof Tuned tail_wag_show &amp; Boosted Helicopter</p>
+            <p class="project-row-desc">
+              Low-CG stance, 60% ramp-in/ramp-out easing, and boosted <code>0.20 rad</code>
+              helicopter mode verified upright on PuppyPi (CI 2/2 passed).
+            </p>
+          </div>
+          <span class="project-row-arrow">View PR ↗</span>
+        </a>
+
+        <a class="project-row" href="https://github.com/openpawpi/openpawpi/pull/6" target="_blank" rel="noopener noreferrer">
+          <span class="project-row-date">PR #6 · Audio</span>
+          <div>
+            <p class="project-row-title">openpawpi/openpawpi — Fix "Wi-Fi Connected!" Boot Sound (<code>feat/fix-connected-sound</code>)</p>
+            <p class="project-row-desc">
+              Normalized <code>Wi-Fi</code>, English Kokoro <code>sid=0</code> fallback,
+              <code>250 ms</code> leading silence padding, cache reset, and Edge-TTS prewarm.
+            </p>
+          </div>
+          <span class="project-row-arrow">View PR ↗</span>
+        </a>
+      </div>
+
+      <div class="repo-callout" style="margin-top: 1.5rem;">
+        <div>
+          <h3>Explore the Detailed Tail Engineering Logs</h3>
+          <p>
+            Dive deeper into the 3D-printed tail build history—from the v1–v2 test videos and
+            Pikachu-style fixed tail to the parametric triangular-socket CAD verification renders.
+          </p>
+        </div>
+        <div class="action-row" style="margin-top: 0;">
+          <a class="btn btn-light" href="movable-tail-triangle-connector.html">
+            Movable Tail CAD Log →
+          </a>
+          <a class="btn btn-outline-light" href="tail-engineering.html">
+            Tail v1–v2 Videos →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Andy's Engineering Portfolio · <code>andy.openpawpi.com</code></span>
+      <div class="footer-links">
+        <a href="../index.html">← All Projects</a>
+        <a href="movable-tail-triangle-connector.html">Movable Tail CAD</a>
+        <a href="tail-engineering.html">Tail v1–v2</a>
+        <a href="https://github.com/openpawpi/openpawpi" target="_blank" rel="noopener noreferrer">OpenPawPi Repo ↗</a>
+        <a href="https://github.com/openpawpi/andy-site" target="_blank" rel="noopener noreferrer">Site Source ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
